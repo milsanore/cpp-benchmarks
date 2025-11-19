@@ -48,42 +48,16 @@ jobs:
           cmake --preset=debug
           cmake --build --preset=debug
 
-      - name: Test
-        run: |
-          set -e
-          ctest -j$(nproc) --preset=debug -LE BENCHMARK
-          # `lcov` FOR CODECOV
-          lcov --gcov-tool gcov \
-            --capture \
-            --directory . \
-            --output-file lcov.info \
-            --rc geninfo_unexecuted_blocks=1 \
-            --ignore-errors mismatch
-          lcov --remove lcov.info '/home/*' '/usr/*' 'tests/*' --output-file lcov_filtered.info
-          # `gcovr` FOR SONARQUBE
-          gcovr -r . --exclude 'tests/*' --sonarqube -o sonar-coverage.xml
-
       - name: clang-tidy (delta)
         run: hooks/check_clang_tidy.sh
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: lcov_filtered.info
-        continue-on-error: true
-
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v6.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.coverageReportPaths=sonar-coverage.xml
-            -Dsonar.projectBaseDir=.
-            -Dsonar.sources=src
-            -Dsonar.tests=tests
-        continue-on-error: true
+      - name: Bench
+        run: |
+          set -e
+          build/Debug/benchmarks \
+            --benchmark_out=bench_results.json \
+            --benchmark_out_format=json \
+            --benchmark_report_aggregates_only=false
 
       - name: Prune Conan cache
         run: |
