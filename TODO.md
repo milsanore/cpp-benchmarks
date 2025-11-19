@@ -1,0 +1,6 @@
+- unique pointer vs raw pointer performance
+- dynamic casting vs variant
+- std::map vs absl::btree_map
+- mutex with/without cache-line alignment
+- code inside a try/catch vs code not inside a try/catch
+- perhaps quickfix vs fix8 (passing the same set of messages)

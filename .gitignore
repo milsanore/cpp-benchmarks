@@ -1,0 +1,10 @@
+.venv/
+build/
+logs/
+
+# TODO: Understand the auto-generation of this file
+CMakeUserPresets.json
+
+# COVERAGE
+lcov.info
+sonar-coverage.xml
