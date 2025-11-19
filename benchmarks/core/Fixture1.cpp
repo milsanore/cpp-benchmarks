@@ -10,7 +10,7 @@ class Fixture1 : public benchmark::Fixture {
 
 /// @brief deterministically populate the order book
 BENCHMARK_DEFINE_F(Fixture1, BENCH_1)(benchmark::State& state) {
-  int i = 0;
+  [[maybe_unused]] int i = 0;
   for (auto _ : state) {
     i++;
   }

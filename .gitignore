@@ -8,3 +8,6 @@ CMakeUserPresets.json
 # COVERAGE
 lcov.info
 sonar-coverage.xml
+
+# BENCH
+bench_results.json

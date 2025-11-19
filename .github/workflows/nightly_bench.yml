@@ -52,7 +52,7 @@ jobs:
           INFLUX_URL: "https://us-east-1-1.aws.cloud2.influxdata.com"
           INFLUX_TOKEN: ${{ secrets.INFLUX_TOKEN }}
           INFLUX_ORG: "tradercpp"
-          INFLUX_BUCKET: "cpp-benchmarks"
+          INFLUX_BUCKET: "benchmarks"
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           BENCH_SOURCE: github-actions
