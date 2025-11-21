@@ -33,7 +33,7 @@ init:
 	cmake --preset=release
 	cmake --preset=debug
 
-## lock: 📦 update Conan dependency lock file. (NB run after adding conan dependencies to conanfile.txt, but before installing)
+## lock: 📦 update Conan dependency lock file (NB run after adding dependencies to conanfile.txt, but before installing)
 .PHONY: lock
 lock:
 	$(call pp,updating conan lock file to match contents of conanfile.txt)
@@ -53,6 +53,12 @@ build-debug:
 build-release:
 	cmake --preset=release
 	cmake --build --preset=release
+
+## build-superfast: 🏎️ compile (superfast)
+.PHONY: build-release
+build-superfast:
+	cmake --preset=superfast
+	cmake --build --preset=superfast
 
 ## bench: ⏱️ build and run benchmarks
 .PHONY: bench
